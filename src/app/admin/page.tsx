@@ -14,6 +14,7 @@ const AdminPage = async () => {
   );
   const stuff = await prisma.stuff.findMany({});
   const contacts = await prisma.contact.findMany({});
+  const notes = await prisma.note.findMany({});
   const users = await prisma.user.findMany({});
 
   return (
@@ -25,7 +26,7 @@ const AdminPage = async () => {
             <Row xs={1} md={2} lg={3} className="g-4">
               {contacts.map((item) => (
                 <Col key={`Contact-${item.id}`}>
-                  <ContactCardAdmin {...item} />
+                  <ContactCardAdmin contact={item} notes={notes.filter((note) => note.contactId === item.id)} />
                 </Col>
               ))}
             </Row>

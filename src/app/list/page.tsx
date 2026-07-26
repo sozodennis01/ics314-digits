@@ -19,6 +19,11 @@ const ListPage = async () => {
       owner,
     },
   });
+  const notes = await prisma.note.findMany({
+    where: {
+      owner,
+    },
+  });
   return (
     <main>
       <Container id="list" fluid className="py-3">
@@ -28,7 +33,7 @@ const ListPage = async () => {
             <Row xs={1} md={2} lg={3} className="g-4">
               {contacts.map((item) => (
                 <Col key={`Contact-${item.id}`}>
-                  <ContactCard {...item} />
+                  <ContactCard contact={item} notes={notes.filter((note) => note.contactId === item.id)} />
                 </Col>
               ))}
             </Row>
