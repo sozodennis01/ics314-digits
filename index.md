@@ -111,28 +111,6 @@ $ npm start
 
 Make sure your environment variables and database are properly configured before building for production.
 
-### Testing
-
-This project uses [Playwright](https://playwright.dev/) for end-to-end and authentication testing. Tests are located in the `tests/` directory and cover user flows, authentication, and admin features.
-
-To run all tests:
-
-```
-$ npx playwright test
-```
-
-To run tests for a specific file:
-
-```
-$ npx playwright test tests/john-pages.spec.ts
-```
-
-To view tests in headed mode (see the browser UI):
-
-```
-$ npx playwright test --headed
-```
-
 ## Walkthrough
 
 The following sections describe the major features of the application.
@@ -142,7 +120,7 @@ The following sections describe the major features of the application.
 The top-level directory structure is:
 
 ```
-.github/  # holds the GitHub Continuous Integration action and Issue template.
+.github/  # holds the GitHub Issue template.
 
 config/   # holds configuration files, such as settings.development.json
 
@@ -153,8 +131,6 @@ prisma/   # holds the Prisma ORM schema and seed.ts files.
 public/   # holds the public images.
 
 src/      # holds the application files.
-
-tests/    # holds the Playwright acceptance tests.
 ```
 
 The src/ directory has this structure:
@@ -325,22 +301,4 @@ The [.gitignore](.gitignore) file prevents a file named settings.production.json
 
 The application includes a [.eslintrc.json](.eslintrc.json) file to define the coding style adhered to in this application. ESLint should run without generating any errors.
 
-#### Playwright End-to-End Testing
-
-This project uses [Playwright](https://playwright.dev/) for end-to-end and authentication testing. Playwright tests are located in the `tests/` directory and cover user flows, authentication, and admin features.
-
-**How to run Playwright tests:**
-
-- To run all tests: `npx playwright test`
-- To run tests for a specific file: `npx playwright test tests/john-pages.spec.ts`
-- To view tests in headed mode: `npx playwright test --headed`
-
-For more information, see the [Playwright documentation](https://playwright.dev/).
-
-#### Continuous Integration (CI)
-
-Continuous Integration is implemented using GitHub Actions. The workflow is defined in `.github/workflows/ci.yml` and runs automatically on every push or pull request to the `main` or `master` branches.
-
-The CI workflow checks out the code, installs dependencies and Playwright browsers, generates the Prisma client, runs database migrations, seeds the test database, runs ESLint, builds the Next.js application, and runs the Playwright end-to-end tests.
-
-For details, see the [`ci.yml` workflow file](.github/workflows/ci.yml).
+It's significantly easier to do development with ESLint integrated directly into your IDE (such as VSCode).

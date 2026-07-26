@@ -1,5 +1,3 @@
-[![ci](https://github.com/sozodennis01/ics314-digits/actions/workflows/ci.yml/badge.svg)](https://github.com/sozodennis01/ics314-digits/actions/workflows/ci.yml)
-
 For details, please see https://sozodennis01.github.io/ics314-digits/.
 
 ## Installation
