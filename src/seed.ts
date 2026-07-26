@@ -1,5 +1,5 @@
 import { prisma } from './lib/prisma';
-import { Role, Condition } from '@prisma/client';
+import { Role } from '@prisma/client';
 import { hash } from 'bcrypt';
 import * as config from '../config/settings.development.json';
 
@@ -20,18 +20,18 @@ async function main() {
     });
     // console.log(`  Created user: ${user.email} with role: ${user.role}`);
   });
-  for (const data of config.defaultData) {
-    const condition = data.condition as Condition || Condition.good;
-    console.log(`  Adding stuff: ${JSON.stringify(data)}`);
-     
-    await prisma.stuff.upsert({
-      where: { id: config.defaultData.indexOf(data) + 1 },
+  for (const data of config.defaultContacts) {
+    console.log(`  Creating contact: ${data.firstName} ${data.lastName}`);
+    await prisma.contact.upsert({
+      where: { id: config.defaultContacts.indexOf(data) + 1 },
       update: {},
       create: {
-        name: data.name,
-        quantity: data.quantity,
+        firstName: data.firstName,
+        lastName: data.lastName,
+        address: data.address,
+        image: data.image,
+        description: data.description,
         owner: data.owner,
-        condition,
       },
     });
   }

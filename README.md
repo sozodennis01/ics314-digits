@@ -1,15 +1,15 @@
-[![ci-nextjs-application-template](https://github.com/ics-software-engineering/nextjs-application-template/actions/workflows/ci.yml/badge.svg)](https://github.com/ics-software-engineering/nextjs-application-template/actions/workflows/ci.yml)
+[![ci](https://github.com/sozodennis01/ics314-digits/actions/workflows/ci.yml/badge.svg)](https://github.com/sozodennis01/ics314-digits/actions/workflows/ci.yml)
 
-For details, please see http://ics-software-engineering.github.io/nextjs-application-template/.
+For details, please see https://sozodennis01.github.io/ics314-digits/.
 
 ## Installation
 
 1. **Install PostgreSQL** and create a database for your app:
 	```bash
-	createdb nextjs-application-template
+	createdb digits
 	```
 
-2. **Clone this template** (or use the "Use this template" button on GitHub to create your own repo).
+2. **Clone this repository.**
 
 3. **Install dependencies:**
 	```bash
@@ -41,4 +41,4 @@ For details, please see http://ics-software-engineering.github.io/nextjs-applica
 
 The app will be available at [http://localhost:3000](http://localhost:3000).
 
-See the [template documentation](http://ics-software-engineering.github.io/nextjs-application-template/) for more details and walkthroughs.
+See the [project documentation](https://sozodennis01.github.io/ics314-digits/) for more details and walkthroughs.
